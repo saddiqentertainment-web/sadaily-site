@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sadaily Site</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#201e45;font:15px/1.5 "Segoe UI",Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(125deg,#d2c7ff,#e8edff,#b9f2ef,#ffe0eb,#d7c9ff);background-size:350% 350%;animation:drift 18s ease-in-out infinite alternate}@keyframes drift{from{background-position:0 10%}to{background-position:100% 90%}}body.pause:before{animation-play-state:paused}
+header{position:sticky;top:0;z-index:2;background:#ffffffef;backdrop-filter:blur(14px)}nav,main{max-width:1220px;margin:auto;padding:16px 3%}nav,.row{display:flex;align-items:center;gap:12px}nav,.spread{justify-content:space-between}nav strong{font-size:23px;letter-spacing:-1px;white-space:nowrap}em{font-style:normal;color:#6744df}main{display:grid;grid-template-columns:220px minmax(0,1fr) 248px;gap:22px;padding-top:28px}article,dialog{background:#fff;border:1px solid #ffffffaa;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 7px 26px #29216d0b;overflow-wrap:anywhere}dialog{margin:auto;width:min(430px,94%)}dialog::backdrop{background:#15123477}aside{align-self:start;position:sticky;top:102px}h1,h2,p{margin:0 0 13px}h1{font-size:27px;letter-spacing:-1px}h2{font-size:18px}p,.bubble{white-space:pre-wrap;overflow-wrap:anywhere}small{display:block;color:#646582;font-size:13px}input,textarea,button{font:inherit;color:inherit;border:0;border-radius:12px;padding:10px 13px}input,textarea{background:#f1f2f9;width:100%;min-width:0}textarea{resize:vertical}button{cursor:pointer;background:#f2f1fb;font-weight:600}button:hover{filter:brightness(.94)}button:disabled{opacity:.6}.primary,.logo,.cover{background:linear-gradient(120deg,#5438da,#8553ef);color:white}.logo,.av{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;font-size:21px;vertical-align:middle}.av{border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#7748e9,#ef73ab);color:white;font-weight:bold;flex:none}.plain{background:transparent;padding:4px;text-align:left}.active{background:#ece8ff;color:#5937cd}.menu button{display:block;width:100%;text-align:left;margin:4px 0;padding:12px}.cover{background:radial-gradient(circle at top right,#bd76f4,#5136c9 75%)}.cover small{color:#eeeaff}.line{border-top:1px solid #ececf4;margin-top:13px;padding-top:12px}.photo{width:100%;border-radius:14px;display:block}.tools button{flex:1;font-size:14px;padding:9px 3px}.tools{gap:4px}.bubble{background:#f2f3fa;padding:10px 14px;border-radius:13px;margin:10px 0}.mine{background:#ebe5ff;margin-left:15%}.wide{width:100%;margin-top:10px}.grow{flex:1;min-width:0}.tag{font-size:12px;color:#61568c}.wrap{flex-wrap:wrap}#search{max-width:420px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#232042;color:white;padding:12px 18px;border-radius:14px;z-index:4}#toast:empty{display:none}#chatlog{max-height:48vh;overflow:auto}form>*{margin-bottom:10px}
+@media(max-width:990px){main{grid-template-columns:195px minmax(0,1fr)}#right{display:none}}
+@media(max-width:700px){main{display:block;padding-top:12px}aside{position:static}.menu{display:flex;overflow:auto;padding:5px}.menu button{white-space:nowrap;width:auto}nav{flex-wrap:wrap;padding-block:10px}#search{order:3;max-width:none}article{padding:15px}.tools button{font-size:12px}.tag{display:none}}
+</style>
+<header><nav><strong><span class=logo>S</span> Sadaily <em>Site</em></strong><input id=search type=search placeholder="Search people and posts" hidden><div class=row><span class=tag id=mode></span><button id=motion></button></div></nav></header>
+<main><aside id=left></aside><section id=center></section><aside id=right></aside></main><dialog id=box></dialog><div role=status id=toast></div>
+<template id=land><svg class=photo viewBox="0 0 660 252" role=img aria-label="Illustrated sunset over coastal hills"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7254d7"/><stop offset=".55" stop-color="#ff939c"/><stop offset="1" stop-color="#ffda93"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#df86ba"/><stop offset="1" stop-color="#504bbb"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h660v180H0z"/><circle cx="408" cy="121" r="51" fill="#ffeab0"/><path fill="#a867ab" d="M0 100Q150 65 245 130T470 139Q520 95 660 90V180H0"/><path fill="url(#sea)" d="M0 151h660v101H0z"/><path fill="#58418c" d="M0 64Q84 95 130 121T310 165H0M660 70Q580 128 470 158H660"/><path stroke="#ffc6aa" stroke-width="3" d="M365 157h85m-70 9h55m-62 12h42m-14 16h32m-50 13h23"/><path fill="#282450" d="M0 129Q100 154 169 191T365 252H0M660 174Q600 205 460 252H660"/><path fill="none" stroke="#42306b" stroke-width="2" d="M260 64q9 0 14 6q5-6 14-6m13-18q6 0 10 5q4-5 10-5"/></svg></template>
+<script>/* CORE */const initial=()=>({people:[{id:'sadaily',name:'Sadaily Site',bio:'Community updates',saved:[],following:[]}],posts:[{id:'welcome',by:'sadaily',text:'Welcome to Sadaily Site! 👋 What’s one place in Sierra Leone you’d love to show a friend?',art:true,time:Date.now(),likes:[],comments:[]}],messages:[],alerts:[]})
+function act(d,id,a){
+let u=d.people.find(x=>x.id===id),v=d.people.find(x=>x.id===a.id),p=d.posts.find(x=>x.id===a.id),time=Date.now(),by=id
+function check(x){if(!x)throw Error('Invalid input or item no longer available.')}
+function str(x,n,empty=false){check(typeof x==='string'&&x.length<=n&&(empty||x.trim()));return x.trim()}
+function pic(){check(!a.img||typeof a.img==='string'&&a.img.length<700000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a.img));return a.img||''}
+function toggle(arr,x){if(arr.includes(x)){arr.splice(arr.indexOf(x),1);return false}arr.push(x);return true}
+function notify(to,text){if(to!==id&&to!=='sadaily')d.alerts.unshift({to,by,text,time})}
+switch(a.op){
+case 'profile':u.name=str(a.name,40);u.bio=str(a.bio,180,true);u.img=pic()||u.img;break
+case 'share':check(p);notify(p.by,'shared your post'); 
+case 'post':d.posts.unshift({id:crypto.randomUUID(),by,time,original:a.op==='share'?(p.original||p.id):null,img:pic(),text:str(a.text,2000,!!a.img||a.op==='share'),likes:[],comments:[]});break
+case 'delete':check(p?.by===id);d.posts.splice(d.posts.indexOf(p),1);break
+case 'like':check(p);if(toggle(p.likes,id))notify(p.by,'liked your post');break
+case 'save':check(p);toggle(u.saved,p.id);break
+case 'comment':check(p);p.comments.push({by,text:str(a.text,500)});notify(p.by,'commented on your post');break
+case 'follow':check(v&&v!==u);if(toggle(u.following,v.id))notify(v.id,'followed you');break
+case 'message':check(v&&v!==u&&v.id!=='sadaily');d.messages.push({by,to:v.id,time,text:str(a.text,1000)});notify(v.id,'sent you a message');break
+case 'seen':d.alerts.forEach(x=>{if(x.to===id)x.read=true})
+}
+return {me:u,people:d.people.map(({id,name,img,bio})=>({id,name,img,bio})),posts:d.posts,messages:d.messages.filter(x=>x.by===id||x.to===id),alerts:d.alerts.filter(x=>x.to===id)}
+}/* CORE */
+const local=true,key='sadaily-social1',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=t=>new Date(t).toLocaleString()
+let D,page='Home',target='',timer,busy=false,drafts={},paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+function animate(){document.body.classList.toggle('pause',paused);motion.innerText=paused?'▶ Animate':'Ⅱ Pause'}
+motion.onclick=()=>{paused=!paused;animate()};animate()
+mode.innerText=local?'Personal preview':'Local community'
+function note(x){toast.textContent=x;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',4000)}
+async function send(op='read',id='',extra={},done=()=>{}){
+if(busy)return note('Please try again in a moment.')
+busy=true
+try{
+let a={op,id,...extra},next
+if(local){
+let d=JSON.parse(localStorage.getItem(key)||'null')
+if(!d){d=initial();d.people.push({id:'you',name:'Guest',bio:'',saved:[],following:[]})}
+next=act(d,'you',a);localStorage.setItem(key,JSON.stringify(d))
+}else{
+let res=await fetch('/api',{method:'POST',body:JSON.stringify(a)})
+next=await res.json();if(!res.ok)throw Error(next.error)}
+if(D&&D.me.id!==next?.me.id){location.reload();return}
+if(op==='read'&&D&& (JSON.stringify(next)===JSON.stringify(D)||box.open||document.activeElement.matches('input,textarea')))return
+D=next;done();draw()
+}catch(e){if(box.open)alert(e.message);else note(e.message)}finally{busy=false}}
+function go(x,id=''){page=x;target=id;search.value='';draw();scrollTo(0,0)}
+search.oninput=()=>{page=search.value?'Search':'Home';draw()}
+function avatar(u){return u.img?'<img class=av alt="" src="'+esc(u.img)+'">':'<span class=av>'+esc(Array.from(u.name)[0].toUpperCase())+'</span>'}
+function person(id){return D.people.find(x=>x.id===id)}
+function who(id){let u=person(id);return '<button class="plain row" onclick="go(\'Profile\',\''+id+'\')">'+avatar(u)+'<div>'+esc(u.name)+'<small>@'+id+'</small></div></button>'}
+function actions(u){let id=u.id;return id===D.me.id?'<button onclick="compose(\'profile\')">Edit profile</button>':'<button onclick="send(\'follow\',\''+id+'\')">'+(D.me.following.includes(id)?'Following':'+ Follow')+'</button> '+(id==='sadaily'?'':'<button onclick="go(\'Messages\',\''+id+'\')">Message</button>')}
+function reply(op,id){let k=op+id;return '<form class="line row" onsubmit="event.preventDefault();send(\''+op+'\',\''+id+'\',{text:this.elements[0].value},()=>delete drafts[\''+k+'\'])"><input id="'+k+'" required maxlength="'+(op==='comment'?500:1000)+'" placeholder="Write a '+op+'…" value="'+esc(drafts[k]||'')+'" oninput="drafts[this.id]=this.value"><button>Send</button></form>'}
+function content(p){return '<p>'+esc(p.text)+'</p>'+(p.art?land.innerHTML:p.img?'<img loading=lazy class=photo alt="Post photo" src="'+esc(p.img)+'">':'')}
+function card(p){
+let id=p.id,m=D.me,o=D.posts.find(x=>x.id===p.original),liked=p.likes.includes(m.id)
+return '<article><div class="row spread">'+who(p.by)+(p.by===m.id?'<button class=plain onclick="if(confirm(\'Delete this post?\'))send(\'delete\',\''+id+'\')">Delete</button>':'')+'</div><small>'+date(p.time)+' · Community</small><br>'+content(p)+(p.original?'<article>'+(o?who(o.by)+content(o):'Original post removed')+'</article>':'')+'<div class="line row tools"><button class="'+(liked?'active':'')+'" onclick="send(\'like\',\''+id+'\')">'+(liked?'♥':'♡')+' Like '+p.likes.length+'</button><button onclick="document.getElementById(\'comment'+id+'\').focus()">Comment '+p.comments.length+'</button><button onclick="compose(\'share\',\''+id+'\')">↗ Share</button><button onclick="send(\'save\',\''+id+'\')">'+(m.saved.includes(id)?'Saved':'Save')+'</button></div>'+p.comments.map(c=>'<div class=bubble><b>'+esc(person(c.by).name)+'</b> '+esc(c.text)+'</div>').join('')+reply('comment',id)+'</article>'}
+function draw(){
+if(!D){center.innerHTML='<article class=cover><h1>Welcome to Sadaily Site</h1>Share photos, follow friends and start conversations.</article><article><form id=authForm><h2>Join or sign in</h2><input required name=handle placeholder="Username" autocomplete=username><input required type=password name=password minlength=10 maxlength=128 placeholder="Password · 10 or more characters"><button class=primary value=login>Sign in</button> <button value=join>Create account</button></form><small>Use a new password for this local community.</small></article>'
+authForm.onsubmit=e=>{e.preventDefault();send(e.submitter.value,'',Object.fromEntries(new FormData(authForm)))};return}
+search.hidden=false
+let m=D.me,others=D.people.filter(x=>x.id!==m.id),unread=D.alerts.filter(x=>!x.read).length
+left.innerHTML='<article class=menu>'+['Home','Following','People','Messages','Alerts','Saved','Profile'].map((x,i)=>'<button class="plain '+(page===x?'active':'')+'" onclick="go(\''+x+'\')">'+['⌂','◎','♧','✉','◉','☆','◯'][i]+'　'+x+(x==='Alerts'&&unread?' · '+unread:'')+'</button>').join('')+(local?'':'<button onclick="send(\'logout\')">Sign out</button>')+'</article>'
+right.innerHTML='<article class=cover>'+avatar(m)+'<h2>'+esc(m.name)+'</h2><small>@'+m.id+' · '+m.following.length+' following</small><button class=wide onclick="go(\'Profile\')">My profile</button></article><article><h2>Community</h2>'+others.slice(-5).map(x=>who(x.id)).join('')+'<button class=wide onclick="go(\'People\')">See everyone</button></article>'
+let h=(local?'<small><a href="./">← Back to Sadaily Site</a> · Preview only. Posts stay in this browser.</small>':'')+'<h1>'+(page==='Home'?'Community feed':page)+'</h1>',posts=D.posts,q=search.value.toLowerCase()
+if(page==='Home')h+='<article><div class=row>'+avatar(m)+'<button class=grow onclick="compose()">What’s on your mind?</button></div><div class="line row spread"><button class=plain onclick="compose()">▧　Add photo</button><button class=primary onclick="compose()">＋ Create post</button></div></article>'
+if(page==='Profile'){let u=person(target||m.id);h+='<article>'+who(u.id)+'<p>'+esc(u.bio)+'</p>'+actions(u)+'</article>';posts=posts.filter(p=>p.by===u.id)}
+if(page==='Saved')posts=posts.filter(p=>m.saved.includes(p.id))
+if(page==='Following')posts=posts.filter(p=>m.following.includes(p.by))
+if(['People','Search'].includes(page)){h+='<article>'+ (D.people.filter(u=>(u.name+' '+u.id).toLowerCase().includes(q)).map(u=>'<div class="row spread wrap line">'+who(u.id)+'<div>'+actions(u)+'</div></div>').join('')||'No people found.')+'</article>';posts=page==='People'?null:posts.filter(p=>p.text.toLowerCase().includes(q))}
+if(page==='Alerts'){posts=null;h+='<article>'+(unread?'<button onclick="send(\'seen\')">Mark all read</button>':'')+(D.alerts.map(a=>'<div class=line>'+who(a.by)+' '+(a.read?'':'● ')+a.text+'<small>'+date(a.time)+'</small></div>').join('')||'No notifications yet.')+'</article>'}
+if(page==='Messages'){
+posts=null
+if(target){h+='<article><button onclick="go(\'Messages\')">← Inbox</button> '+who(target)+'<div id=chatlog>'+D.messages.filter(x=>x.by===target||x.to===target).map(x=>'<div class="bubble '+(x.by===m.id?'mine':'')+'"><small>@'+x.by+' · '+date(x.time)+'</small>'+esc(x.text)+'</div>').join('')+'</div>'+reply('message',target)+'</article>'}
+else h+='<article>'+(others.filter(u=>u.id!=='sadaily').map(u=>'<div class="row spread line">'+who(u.id)+'<button onclick="go(\'Messages\',\''+u.id+'\')">Open chat</button></div>').join('')||(local?'Direct messages are unavailable in the preview.':'Other members will appear here when they join.'))+'</article>'}
+center.innerHTML=h+(posts?(posts.map(card).join('')||'<article>No posts here yet.</article>'):'')
+if(document.getElementById('chatlog'))chatlog.scrollTop=chatlog.scrollHeight
+}
+function compose(op='post',id=''){
+let profile=op==='profile'
+box.innerHTML='<form id=editor><h2>'+(profile?'Edit profile':op==='share'?'Share to community':'Create post')+'</h2>'+(profile?'<input required maxlength=40 name=display placeholder="Display name" value="'+esc(D.me.name)+'">':'')+'<textarea name=words rows=5 maxlength="'+(profile?180:2000)+'" placeholder="'+(profile?'Your bio':'Write something…')+'">'+(profile?esc(D.me.bio):'')+'</textarea>'+(op==='share'?'':'<label>'+(profile?'Profile photo':'Attach photo')+'<input name=file type=file accept="image/jpeg,image/png,image/webp"></label>')+'<div class="row spread"><button type=button onclick="box.close()">Cancel</button><button class=primary>'+(profile?'Save changes':'Publish')+'</button></div></form>'
+editor.onsubmit=async e=>{
+e.preventDefault();let b=e.submitter;b.disabled=true
+try{let f=new FormData(editor),file=f.get('file'),img=''
+if(file?.size){if(file.size>10000000)throw Error('Choose a photo under 10 MB.')
+let bitmap=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,(profile?320:1080)/Math.max(bitmap.width,bitmap.height));c.width=bitmap.width*ratio;c.height=bitmap.height*ratio;c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close();img=c.toDataURL('image/jpeg',.78)}
+await send(op,id,{name:f.get('display'),text:f.get('words'),bio:f.get('words'),img},()=>{box.close();if(!profile)go('Home')})
+}catch(e){alert(e.message)}finally{b.disabled=false}}
+box.showModal()}
+send();if(!local)setInterval(()=>{if(D&&!busy&&!document.hidden&&!box.open&&!document.activeElement.matches('input,textarea'))send()},8000)
+</script></html>
